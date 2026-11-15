@@ -1,4 +1,4 @@
-/* One provider block with its limits or an unavailable notice. */
+/* One provider block with its limits or a status notice. */
 
 import SwiftUI
 
@@ -10,15 +10,14 @@ struct ProviderSectionView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(usage.providerID.displayName)
                 .font(.headline)
-            switch usage.status {
-            case .available:
+            if let message = usage.status.message {
+                Text(message)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            } else {
                 ForEach(usage.limits) { limit in
                     LimitRowView(limit: limit, showsResetTime: showsResetTimes)
                 }
-            case .unavailable:
-                Text("Data unavailable")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
             }
         }
     }

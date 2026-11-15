@@ -7,6 +7,11 @@ struct MenuContentView: View {
 
     var body: some View {
         if let snapshot = store.snapshot {
+            ForEach(snapshot.providers) { usage in
+                if let message = usage.status.message {
+                    Text("\(usage.providerID.displayName): \(message)")
+                }
+            }
             Text("Updated \(snapshot.generatedAt.formatted(date: .omitted, time: .shortened))")
         } else {
             Text("No data yet")
@@ -18,6 +23,10 @@ struct MenuContentView: View {
             Task { await store.refresh() }
         }
         .keyboardShortcut("r")
+        SettingsLink {
+            Text("Settings…")
+        }
+        .keyboardShortcut(",")
         Divider()
         Button("Quit") {
             NSApplication.shared.terminate(nil)

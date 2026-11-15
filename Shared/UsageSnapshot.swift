@@ -39,6 +39,17 @@ struct UsageLimit: Codable, Sendable, Equatable, Identifiable {
 enum ProviderStatus: String, Codable, Sendable {
     case available
     case unavailable
+    case notConfigured
+    case sessionExpired
+
+    var message: String? {
+        switch self {
+        case .available: nil
+        case .unavailable: "Data unavailable"
+        case .notConfigured: "Not signed in"
+        case .sessionExpired: "Session expired"
+        }
+    }
 }
 
 struct ProviderUsage: Codable, Sendable, Equatable, Identifiable {
@@ -49,8 +60,8 @@ struct ProviderUsage: Codable, Sendable, Equatable, Identifiable {
 
     var id: ProviderID { providerID }
 
-    static func unavailable(_ providerID: ProviderID, at date: Date) -> ProviderUsage {
-        ProviderUsage(providerID: providerID, status: .unavailable, limits: [], updatedAt: date)
+    static func withoutData(_ providerID: ProviderID, status: ProviderStatus, at date: Date) -> ProviderUsage {
+        ProviderUsage(providerID: providerID, status: status, limits: [], updatedAt: date)
     }
 }
 

@@ -1,4 +1,4 @@
-/* Collects usage from all providers, caches it and reloads the widgets. */
+/* Collects usage from all providers on a fixed interval, caches it and reloads the widgets. */
 
 import Foundation
 import Observation
@@ -9,22 +9,35 @@ import WidgetKit
 final class UsageStore {
     private(set) var snapshot: UsageSnapshot?
     private(set) var cacheWriteFailed = false
+    private(set) var hasSessionKey: Bool
 
     private let providers: [any UsageProvider]
+    private let sessionCredential: KeychainItem
+    private var refreshTask: Task<Void, Never>?
 
-    init(providers: [any UsageProvider]) {
+    private static let refreshInterval: Duration = .seconds(180)
+
+    init(providers: [any UsageProvider], sessionCredential: KeychainItem) {
         self.providers = providers
+        self.sessionCredential = sessionCredential
+        hasSessionKey = (try? sessionCredential.read()) != nil
         snapshot = UsageCache.load()
+    }
+
+    func startAutoRefresh() {
+        guard refreshTask == nil else { return }
+        refreshTask = Task { [weak self] in
+            while !Task.isCancelled {
+                await self?.refresh()
+                try? await Task.sleep(for: Self.refreshInterval)
+            }
+        }
     }
 
     func refresh() async {
         var results: [ProviderUsage] = []
         for provider in providers {
-            do {
-                results.append(try await provider.fetchUsage())
-            } catch {
-                results.append(.unavailable(provider.providerID, at: .now))
-            }
+            results.append(await usage(from: provider))
         }
         let snapshot = UsageSnapshot(generatedAt: .now, providers: results)
         self.snapshot = snapshot
@@ -34,6 +47,28 @@ final class UsageStore {
             WidgetCenter.shared.reloadAllTimelines()
         } catch {
             cacheWriteFailed = true
+        }
+    }
+
+    func saveSessionKey(_ value: String) async throws {
+        try sessionCredential.save(value)
+        hasSessionKey = true
+        await refresh()
+    }
+
+    func removeSessionKey() async throws {
+        try sessionCredential.delete()
+        hasSessionKey = false
+        await refresh()
+    }
+
+    private func usage(from provider: any UsageProvider) async -> ProviderUsage {
+        do {
+            return try await provider.fetchUsage()
+        } catch let error as UsageProviderError {
+            return .withoutData(provider.providerID, status: error.status, at: .now)
+        } catch {
+            return .withoutData(provider.providerID, status: .unavailable, at: .now)
         }
     }
 }
