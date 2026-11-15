@@ -18,6 +18,7 @@ struct MCAIUsageApp: App {
         MenuBarExtra("MC AI Usage", systemImage: "gauge.with.dots.needle.33percent") {
             MenuContentView(store: store)
         }
+        .menuBarExtraStyle(.window)
         Settings {
             SettingsView(store: store)
         }

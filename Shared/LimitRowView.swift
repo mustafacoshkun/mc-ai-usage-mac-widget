@@ -11,11 +11,11 @@ struct LimitRowView: View {
             HStack {
                 Text(limit.kind.displayName)
                 Spacer()
-                Text(limit.remainingFraction, format: .percent.precision(.fractionLength(0)))
+                Text("\(limit.remainingFraction.formatted(.percent.precision(.fractionLength(0)))) left")
                     .monospacedDigit()
             }
             .font(.caption)
-            ProgressView(value: limit.remainingFraction)
+            UsageBarView(fraction: limit.remainingFraction, level: limit.level)
             if showsResetTime, let resetsAt = limit.resetsAt {
                 Text("Resets in \(Text(resetsAt, style: .relative))")
                     .font(.caption2)

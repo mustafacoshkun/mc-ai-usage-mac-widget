@@ -1,5 +1,6 @@
-/* Settings window where the owner pastes or removes the Anthropic session cookie. */
+/* Settings window for the Anthropic session cookie and the login item. */
 
+import ServiceManagement
 import SwiftUI
 
 struct SettingsView: View {
@@ -7,9 +8,13 @@ struct SettingsView: View {
 
     @State private var sessionKey = ""
     @State private var errorMessage: String?
+    @State private var launchesAtLogin = SMAppService.mainApp.status == .enabled
 
     var body: some View {
         Form {
+            Section("General") {
+                Toggle("Launch at login", isOn: Binding(get: { launchesAtLogin }, set: setLaunchesAtLogin))
+            }
             Section("Anthropic") {
                 SecureField("Session cookie", text: $sessionKey)
                 Text(store.hasSessionKey ? "A session cookie is stored in the Keychain." : "No session cookie stored.")
@@ -51,6 +56,20 @@ struct SettingsView: View {
         } catch {
             errorMessage = "Could not save to the Keychain."
         }
+    }
+
+    private func setLaunchesAtLogin(_ enabled: Bool) {
+        do {
+            if enabled {
+                try SMAppService.mainApp.register()
+            } else {
+                try SMAppService.mainApp.unregister()
+            }
+            errorMessage = nil
+        } catch {
+            errorMessage = "Could not change the login item."
+        }
+        launchesAtLogin = SMAppService.mainApp.status == .enabled
     }
 
     private func remove() async {
