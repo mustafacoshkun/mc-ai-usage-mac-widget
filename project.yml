@@ -1,0 +1,52 @@
+name: MSAIUsage
+options:
+  bundleIdPrefix: com.mustafacoshkun
+  deploymentTarget:
+    macOS: "27.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: J8WXGTF8GR
+    ENABLE_HARDENED_RUNTIME: YES
+targets:
+  MSAIUsage:
+    type: application
+    platform: macOS
+    sources: [MSAIUsage]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mustafacoshkun.MSAIUsage
+        PRODUCT_NAME: MSAIUsage
+        INFOPLIST_KEY_CFBundleDisplayName: MS AI Usage
+        INFOPLIST_KEY_LSUIElement: YES
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_ENTITLEMENTS: MSAIUsage/MSAIUsage.entitlements
+    dependencies:
+      - target: MSAIUsageWidget
+        embed: true
+        codeSign: true
+  MSAIUsageWidget:
+    type: app-extension
+    platform: macOS
+    sources: [MSAIUsageWidget]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mustafacoshkun.MSAIUsage.MSAIUsageWidget
+        PRODUCT_NAME: MSAIUsageWidget
+        INFOPLIST_FILE: MSAIUsageWidget/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: MS AI Usage
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_ENTITLEMENTS: MSAIUsageWidget/MSAIUsageWidget.entitlements
+        SKIP_INSTALL: YES
+schemes:
+  MSAIUsage:
+    build:
+      targets:
+        MSAIUsage: all
+        MSAIUsageWidget: all
+    run:
+      config: Debug

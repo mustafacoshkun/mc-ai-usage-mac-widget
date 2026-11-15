@@ -1,0 +1,437 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2345E3D2F68C5A8F5E2AADB8 /* MSAIUsageWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CA7839CFFE6E2797DD9A924A /* MSAIUsageWidget.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		57F03679770210A0E94BA720 /* MSAIUsageApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46DD6D593BB19B76970EC6A4 /* MSAIUsageApp.swift */; };
+		6871FCA1E85EF1EF3502A502 /* MSAIUsageWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FF8D552B0669E3DE37D3AFC /* MSAIUsageWidgetBundle.swift */; };
+		E6E25A3C70DF9823A2AD680A /* UsageWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1BB2E5937FC92A8AB4CD07E /* UsageWidget.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5E6BB58749DC89A607EF5032 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C91D49A33EDD1CBC933D5ED6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E03287FCB08E7BDFC1581A00;
+			remoteInfo = MSAIUsageWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		184C5A37A6844BE201BFF181 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				2345E3D2F68C5A8F5E2AADB8 /* MSAIUsageWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		46DD6D593BB19B76970EC6A4 /* MSAIUsageApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MSAIUsageApp.swift; sourceTree = "<group>"; };
+		486012157FE70991FB92D2E8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		681378D2D67DBE5A064FE8C5 /* MSAIUsage.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MSAIUsage.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6D73268B243247D1FB250014 /* MSAIUsageWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MSAIUsageWidget.entitlements; sourceTree = "<group>"; };
+		7FF8D552B0669E3DE37D3AFC /* MSAIUsageWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MSAIUsageWidgetBundle.swift; sourceTree = "<group>"; };
+		8E9A04C47A8B0241B029525B /* MSAIUsage.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MSAIUsage.entitlements; sourceTree = "<group>"; };
+		B1BB2E5937FC92A8AB4CD07E /* UsageWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageWidget.swift; sourceTree = "<group>"; };
+		CA7839CFFE6E2797DD9A924A /* MSAIUsageWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MSAIUsageWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		2F0418F72D1B2900F3B11907 /* MSAIUsage */ = {
+			isa = PBXGroup;
+			children = (
+				8E9A04C47A8B0241B029525B /* MSAIUsage.entitlements */,
+				46DD6D593BB19B76970EC6A4 /* MSAIUsageApp.swift */,
+			);
+			path = MSAIUsage;
+			sourceTree = "<group>";
+		};
+		89CBBE2C3A3A3B14914EB3F0 /* MSAIUsageWidget */ = {
+			isa = PBXGroup;
+			children = (
+				486012157FE70991FB92D2E8 /* Info.plist */,
+				6D73268B243247D1FB250014 /* MSAIUsageWidget.entitlements */,
+				7FF8D552B0669E3DE37D3AFC /* MSAIUsageWidgetBundle.swift */,
+				B1BB2E5937FC92A8AB4CD07E /* UsageWidget.swift */,
+			);
+			path = MSAIUsageWidget;
+			sourceTree = "<group>";
+		};
+		8BDEB07A415DA0449693F2F7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				681378D2D67DBE5A064FE8C5 /* MSAIUsage.app */,
+				CA7839CFFE6E2797DD9A924A /* MSAIUsageWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CA56BDE13C2B951623391E77 = {
+			isa = PBXGroup;
+			children = (
+				2F0418F72D1B2900F3B11907 /* MSAIUsage */,
+				89CBBE2C3A3A3B14914EB3F0 /* MSAIUsageWidget */,
+				8BDEB07A415DA0449693F2F7 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8956B82E662064BA1925F671 /* MSAIUsage */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B8EC03ACC17F8ED202E9A20B /* Build configuration list for PBXNativeTarget "MSAIUsage" */;
+			buildPhases = (
+				79E6F7EF2888B4C0063C985C /* Sources */,
+				184C5A37A6844BE201BFF181 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EFAEAF29864F6D8B8FAEED92 /* PBXTargetDependency */,
+			);
+			name = MSAIUsage;
+			packageProductDependencies = (
+			);
+			productName = MSAIUsage;
+			productReference = 681378D2D67DBE5A064FE8C5 /* MSAIUsage.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E03287FCB08E7BDFC1581A00 /* MSAIUsageWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AE8DFF46029912C29E36F62E /* Build configuration list for PBXNativeTarget "MSAIUsageWidget" */;
+			buildPhases = (
+				959E47866D1CD4C1D6914C51 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MSAIUsageWidget;
+			packageProductDependencies = (
+			);
+			productName = MSAIUsageWidget;
+			productReference = CA7839CFFE6E2797DD9A924A /* MSAIUsageWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C91D49A33EDD1CBC933D5ED6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					8956B82E662064BA1925F671 = {
+						DevelopmentTeam = J8WXGTF8GR;
+						ProvisioningStyle = Automatic;
+					};
+					E03287FCB08E7BDFC1581A00 = {
+						DevelopmentTeam = J8WXGTF8GR;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 677E4D212376CEEAC1EAE8F9 /* Build configuration list for PBXProject "MSAIUsage" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = CA56BDE13C2B951623391E77;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 8BDEB07A415DA0449693F2F7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8956B82E662064BA1925F671 /* MSAIUsage */,
+				E03287FCB08E7BDFC1581A00 /* MSAIUsageWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		79E6F7EF2888B4C0063C985C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				57F03679770210A0E94BA720 /* MSAIUsageApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		959E47866D1CD4C1D6914C51 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6871FCA1E85EF1EF3502A502 /* MSAIUsageWidgetBundle.swift in Sources */,
+				E6E25A3C70DF9823A2AD680A /* UsageWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		EFAEAF29864F6D8B8FAEED92 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E03287FCB08E7BDFC1581A00 /* MSAIUsageWidget */;
+			targetProxy = 5E6BB58749DC89A607EF5032 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		01C44F6A25DC98B73E545C65 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = J8WXGTF8GR;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		1D688458D66AD181744E21E9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = J8WXGTF8GR;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		82C7EBD4AD97EEEF2550ACA1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MSAIUsage/MSAIUsage.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "MS AI Usage";
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mustafacoshkun.MSAIUsage;
+				PRODUCT_NAME = MSAIUsage;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		8E3F33FCEA4AA98BCBDEB4AD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MSAIUsageWidget/MSAIUsageWidget.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MSAIUsageWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "MS AI Usage";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mustafacoshkun.MSAIUsage.MSAIUsageWidget;
+				PRODUCT_NAME = MSAIUsageWidget;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		AEF999061BA8B1F8E62DBFEC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MSAIUsage/MSAIUsage.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "MS AI Usage";
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mustafacoshkun.MSAIUsage;
+				PRODUCT_NAME = MSAIUsage;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		C844A8FD2721B114869E8BAA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MSAIUsageWidget/MSAIUsageWidget.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MSAIUsageWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "MS AI Usage";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mustafacoshkun.MSAIUsage.MSAIUsageWidget;
+				PRODUCT_NAME = MSAIUsageWidget;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		677E4D212376CEEAC1EAE8F9 /* Build configuration list for PBXProject "MSAIUsage" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1D688458D66AD181744E21E9 /* Debug */,
+				01C44F6A25DC98B73E545C65 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AE8DFF46029912C29E36F62E /* Build configuration list for PBXNativeTarget "MSAIUsageWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8E3F33FCEA4AA98BCBDEB4AD /* Debug */,
+				C844A8FD2721B114869E8BAA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B8EC03ACC17F8ED202E9A20B /* Build configuration list for PBXNativeTarget "MSAIUsage" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AEF999061BA8B1F8E62DBFEC /* Debug */,
+				82C7EBD4AD97EEEF2550ACA1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C91D49A33EDD1CBC933D5ED6 /* Project object */;
+}
