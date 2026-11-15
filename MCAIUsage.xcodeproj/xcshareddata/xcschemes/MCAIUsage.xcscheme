@@ -15,10 +15,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "8956B82E662064BA1925F671"
-               BuildableName = "MSAIUsage.app"
-               BlueprintName = "MSAIUsage"
-               ReferencedContainer = "container:MSAIUsage.xcodeproj">
+               BlueprintIdentifier = "6B3AF9876DE258DD2BD8A6FD"
+               BuildableName = "MCAIUsage.app"
+               BlueprintName = "MCAIUsage"
+               ReferencedContainer = "container:MCAIUsage.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -29,10 +29,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "E03287FCB08E7BDFC1581A00"
-               BuildableName = "MSAIUsageWidget.appex"
-               BlueprintName = "MSAIUsageWidget"
-               ReferencedContainer = "container:MSAIUsage.xcodeproj">
+               BlueprintIdentifier = "956EB717D8B857D57D2C05C2"
+               BuildableName = "MCAIUsageWidget.appex"
+               BlueprintName = "MCAIUsageWidget"
+               ReferencedContainer = "container:MCAIUsage.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -46,10 +46,10 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "8956B82E662064BA1925F671"
-            BuildableName = "MSAIUsage.app"
-            BlueprintName = "MSAIUsage"
-            ReferencedContainer = "container:MSAIUsage.xcodeproj">
+            BlueprintIdentifier = "6B3AF9876DE258DD2BD8A6FD"
+            BuildableName = "MCAIUsage.app"
+            BlueprintName = "MCAIUsage"
+            ReferencedContainer = "container:MCAIUsage.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -69,10 +69,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "8956B82E662064BA1925F671"
-            BuildableName = "MSAIUsage.app"
-            BlueprintName = "MSAIUsage"
-            ReferencedContainer = "container:MSAIUsage.xcodeproj">
+            BlueprintIdentifier = "6B3AF9876DE258DD2BD8A6FD"
+            BuildableName = "MCAIUsage.app"
+            BlueprintName = "MCAIUsage"
+            ReferencedContainer = "container:MCAIUsage.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <CommandLineArguments>
@@ -88,10 +88,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "8956B82E662064BA1925F671"
-            BuildableName = "MSAIUsage.app"
-            BlueprintName = "MSAIUsage"
-            ReferencedContainer = "container:MSAIUsage.xcodeproj">
+            BlueprintIdentifier = "6B3AF9876DE258DD2BD8A6FD"
+            BuildableName = "MCAIUsage.app"
+            BlueprintName = "MCAIUsage"
+            ReferencedContainer = "container:MCAIUsage.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

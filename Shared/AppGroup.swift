@@ -3,7 +3,7 @@
 import Foundation
 
 enum AppGroup {
-    static let identifier = "J8WXGTF8GR.com.mustafacoshkun.MSAIUsage"
+    static let identifier = "J8WXGTF8GR.com.mustafacoshkun.MCAIUsage"
 
     static var containerURL: URL? {
         FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: identifier)

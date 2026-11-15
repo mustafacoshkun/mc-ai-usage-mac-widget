@@ -1,9 +1,9 @@
-/* Menu bar entry point of the MS AI Usage app. */
+/* Menu bar entry point of the MC AI Usage app. */
 
 import SwiftUI
 
 @main
-struct MSAIUsageApp: App {
+struct MCAIUsageApp: App {
     @State private var store: UsageStore
 
     init() {
@@ -13,7 +13,7 @@ struct MSAIUsageApp: App {
     }
 
     var body: some Scene {
-        MenuBarExtra("MS AI Usage", systemImage: "gauge.with.dots.needle.33percent") {
+        MenuBarExtra("MC AI Usage", systemImage: "gauge.with.dots.needle.33percent") {
             MenuContentView(store: store)
         }
     }

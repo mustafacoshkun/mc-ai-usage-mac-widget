@@ -1,4 +1,4 @@
-name: MSAIUsage
+name: MCAIUsage
 options:
   bundleIdPrefix: com.mustafacoshkun
   deploymentTarget:
@@ -13,40 +13,40 @@ settings:
     DEVELOPMENT_TEAM: J8WXGTF8GR
     ENABLE_HARDENED_RUNTIME: YES
 targets:
-  MSAIUsage:
+  MCAIUsage:
     type: application
     platform: macOS
-    sources: [MSAIUsage, Shared]
+    sources: [MCAIUsage, Shared]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.mustafacoshkun.MSAIUsage
-        PRODUCT_NAME: MSAIUsage
-        INFOPLIST_KEY_CFBundleDisplayName: MS AI Usage
+        PRODUCT_BUNDLE_IDENTIFIER: com.mustafacoshkun.MCAIUsage
+        PRODUCT_NAME: MCAIUsage
+        INFOPLIST_KEY_CFBundleDisplayName: MC AI Usage
         INFOPLIST_KEY_LSUIElement: YES
         GENERATE_INFOPLIST_FILE: YES
-        CODE_SIGN_ENTITLEMENTS: MSAIUsage/MSAIUsage.entitlements
+        CODE_SIGN_ENTITLEMENTS: MCAIUsage/MCAIUsage.entitlements
     dependencies:
-      - target: MSAIUsageWidget
+      - target: MCAIUsageWidget
         embed: true
         codeSign: true
-  MSAIUsageWidget:
+  MCAIUsageWidget:
     type: app-extension
     platform: macOS
-    sources: [MSAIUsageWidget, Shared]
+    sources: [MCAIUsageWidget, Shared]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.mustafacoshkun.MSAIUsage.MSAIUsageWidget
-        PRODUCT_NAME: MSAIUsageWidget
-        INFOPLIST_FILE: MSAIUsageWidget/Info.plist
-        INFOPLIST_KEY_CFBundleDisplayName: MS AI Usage
+        PRODUCT_BUNDLE_IDENTIFIER: com.mustafacoshkun.MCAIUsage.MCAIUsageWidget
+        PRODUCT_NAME: MCAIUsageWidget
+        INFOPLIST_FILE: MCAIUsageWidget/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: MC AI Usage
         GENERATE_INFOPLIST_FILE: YES
-        CODE_SIGN_ENTITLEMENTS: MSAIUsageWidget/MSAIUsageWidget.entitlements
+        CODE_SIGN_ENTITLEMENTS: MCAIUsageWidget/MCAIUsageWidget.entitlements
         SKIP_INSTALL: YES
 schemes:
-  MSAIUsage:
+  MCAIUsage:
     build:
       targets:
-        MSAIUsage: all
-        MSAIUsageWidget: all
+        MCAIUsage: all
+        MCAIUsageWidget: all
     run:
       config: Debug

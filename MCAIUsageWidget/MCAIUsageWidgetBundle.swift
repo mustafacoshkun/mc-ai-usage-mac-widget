@@ -4,7 +4,7 @@ import SwiftUI
 import WidgetKit
 
 @main
-struct MSAIUsageWidgetBundle: WidgetBundle {
+struct MCAIUsageWidgetBundle: WidgetBundle {
     var body: some Widget {
         UsageWidget()
     }

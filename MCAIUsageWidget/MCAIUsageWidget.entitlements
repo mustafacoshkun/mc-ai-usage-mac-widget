@@ -6,7 +6,7 @@
 	<true/>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>$(TeamIdentifierPrefix)com.mustafacoshkun.MSAIUsage</string>
+		<string>$(TeamIdentifierPrefix)com.mustafacoshkun.MCAIUsage</string>
 	</array>
 </dict>
 </plist>

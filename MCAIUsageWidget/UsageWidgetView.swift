@@ -30,7 +30,7 @@ struct UsageWidgetView: View {
             }
         } else {
             VStack(alignment: .leading, spacing: 4) {
-                Text("MS AI Usage")
+                Text("MC AI Usage")
                     .font(.headline)
                 Text("Data unavailable")
                     .font(.caption)
