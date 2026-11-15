@@ -43,25 +43,3 @@ struct UsageWidgetView: View {
         family == .systemSmall ? Array(snapshot.providers.prefix(1)) : snapshot.providers
     }
 }
-
-#Preview("Small", as: .systemSmall) {
-    UsageWidget()
-} timeline: {
-    UsageEntry(date: .now, snapshot: .sample())
-    UsageEntry(date: .now, snapshot: .unavailable())
-    UsageEntry(date: .now, snapshot: nil)
-}
-
-#Preview("Medium", as: .systemMedium) {
-    UsageWidget()
-} timeline: {
-    UsageEntry(date: .now, snapshot: .sample())
-    UsageEntry(date: .now, snapshot: .unavailable())
-}
-
-#Preview("Large", as: .systemLarge) {
-    UsageWidget()
-} timeline: {
-    UsageEntry(date: .now, snapshot: .sample())
-    UsageEntry(date: .now, snapshot: .unavailable())
-}

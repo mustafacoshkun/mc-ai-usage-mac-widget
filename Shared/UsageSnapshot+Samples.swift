@@ -1,4 +1,4 @@
-/* Sample data for previews, widget placeholders and the mock provider. */
+/* Sample data for widget placeholders and the mock provider. */
 
 import Foundation
 
@@ -19,9 +19,5 @@ extension ProviderUsage {
 extension UsageSnapshot {
     static func sample(at date: Date = .now) -> UsageSnapshot {
         UsageSnapshot(generatedAt: date, providers: [.sampleAnthropic(at: date)])
-    }
-
-    static func unavailable(at date: Date = .now) -> UsageSnapshot {
-        UsageSnapshot(generatedAt: date, providers: [.unavailable(.anthropic, at: date)])
     }
 }
