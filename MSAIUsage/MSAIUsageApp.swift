@@ -4,12 +4,17 @@ import SwiftUI
 
 @main
 struct MSAIUsageApp: App {
+    @State private var store: UsageStore
+
+    init() {
+        let store = UsageStore(providers: [MockUsageProvider()])
+        _store = State(initialValue: store)
+        Task { await store.refresh() }
+    }
+
     var body: some Scene {
         MenuBarExtra("MS AI Usage", systemImage: "gauge.with.dots.needle.33percent") {
-            Button("Quit") {
-                NSApplication.shared.terminate(nil)
-            }
-            .keyboardShortcut("q")
+            MenuContentView(store: store)
         }
     }
 }

@@ -16,7 +16,7 @@ targets:
   MSAIUsage:
     type: application
     platform: macOS
-    sources: [MSAIUsage]
+    sources: [MSAIUsage, Shared]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.mustafacoshkun.MSAIUsage
@@ -32,7 +32,7 @@ targets:
   MSAIUsageWidget:
     type: app-extension
     platform: macOS
-    sources: [MSAIUsageWidget]
+    sources: [MSAIUsageWidget, Shared]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.mustafacoshkun.MSAIUsage.MSAIUsageWidget

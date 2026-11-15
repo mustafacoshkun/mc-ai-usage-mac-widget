@@ -1,0 +1,60 @@
+/* Cached usage model shared by the app and the widget. */
+
+import Foundation
+
+enum ProviderID: String, Codable, Sendable {
+    case anthropic
+
+    var displayName: String {
+        switch self {
+        case .anthropic: "Anthropic"
+        }
+    }
+}
+
+enum LimitKind: String, Codable, Sendable {
+    case session
+    case weekly
+
+    var displayName: String {
+        switch self {
+        case .session: "Session"
+        case .weekly: "Weekly"
+        }
+    }
+}
+
+struct UsageLimit: Codable, Sendable, Equatable, Identifiable {
+    let kind: LimitKind
+    let usedFraction: Double
+    let resetsAt: Date?
+
+    var id: LimitKind { kind }
+
+    var remainingFraction: Double {
+        min(max(1 - usedFraction, 0), 1)
+    }
+}
+
+enum ProviderStatus: String, Codable, Sendable {
+    case available
+    case unavailable
+}
+
+struct ProviderUsage: Codable, Sendable, Equatable, Identifiable {
+    let providerID: ProviderID
+    let status: ProviderStatus
+    let limits: [UsageLimit]
+    let updatedAt: Date
+
+    var id: ProviderID { providerID }
+
+    static func unavailable(_ providerID: ProviderID, at date: Date) -> ProviderUsage {
+        ProviderUsage(providerID: providerID, status: .unavailable, limits: [], updatedAt: date)
+    }
+}
+
+struct UsageSnapshot: Codable, Sendable, Equatable {
+    let generatedAt: Date
+    let providers: [ProviderUsage]
+}
