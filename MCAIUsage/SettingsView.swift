@@ -7,6 +7,7 @@ struct SettingsView: View {
     let store: UsageStore
 
     @State private var sessionKey = ""
+    @State private var organizationID = ""
     @State private var errorMessage: String?
     @State private var launchesAtLogin = SMAppService.mainApp.status == .enabled
 
@@ -29,6 +30,17 @@ struct SettingsView: View {
                     }
                     .disabled(!store.hasSessionKey)
                 }
+                TextField("Organization ID", text: $organizationID, prompt: Text("lastActiveOrg cookie, optional"))
+                    .onSubmit { Task { await saveOrganizationID() } }
+                HStack {
+                    Text(store.organizationID.isEmpty ? "Using the first organization of the account." : "Using the chosen organization.")
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Button("Apply") {
+                        Task { await saveOrganizationID() }
+                    }
+                    .disabled(normalized(organizationID) == store.organizationID)
+                }
                 if let errorMessage {
                     Text(errorMessage)
                         .foregroundStyle(.red)
@@ -38,14 +50,26 @@ struct SettingsView: View {
         .formStyle(.grouped)
         .frame(width: 440)
         .onAppear {
+            organizationID = store.organizationID
             NSApplication.shared.activate()
         }
     }
 
     private var normalizedSessionKey: String {
-        let trimmed = sessionKey.trimmingCharacters(in: .whitespacesAndNewlines)
+        normalized(sessionKey)
+    }
+
+    /// Accepts a bare cookie value or a pasted `name=value` pair.
+    private func normalized(_ input: String) -> String {
+        let trimmed = input.trimmingCharacters(in: .whitespacesAndNewlines)
         guard let separator = trimmed.firstIndex(of: "=") else { return trimmed }
         return String(trimmed[trimmed.index(after: separator)...])
+    }
+
+    private func saveOrganizationID() async {
+        let value = normalized(organizationID)
+        organizationID = value
+        await store.setOrganizationID(value)
     }
 
     private func save() async {

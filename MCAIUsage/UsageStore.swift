@@ -10,6 +10,7 @@ final class UsageStore {
     private(set) var snapshot: UsageSnapshot?
     private(set) var cacheWriteFailed = false
     private(set) var hasSessionKey: Bool
+    private(set) var organizationID: String
 
     private let providers: [any UsageProvider]
     private let sessionCredential: KeychainItem
@@ -21,6 +22,7 @@ final class UsageStore {
         self.providers = providers
         self.sessionCredential = sessionCredential
         hasSessionKey = (try? sessionCredential.read()) != nil
+        organizationID = UserDefaults.standard.string(forKey: AnthropicUsageProvider.organizationIDDefaultsKey) ?? ""
         snapshot = UsageCache.load()
     }
 
@@ -59,6 +61,16 @@ final class UsageStore {
     func removeSessionKey() async throws {
         try sessionCredential.delete()
         hasSessionKey = false
+        await refresh()
+    }
+
+    func setOrganizationID(_ value: String) async {
+        if value.isEmpty {
+            UserDefaults.standard.removeObject(forKey: AnthropicUsageProvider.organizationIDDefaultsKey)
+        } else {
+            UserDefaults.standard.set(value, forKey: AnthropicUsageProvider.organizationIDDefaultsKey)
+        }
+        organizationID = value
         await refresh()
     }
 
