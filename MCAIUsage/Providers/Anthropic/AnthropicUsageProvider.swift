@@ -7,7 +7,7 @@ struct AnthropicUsageProvider: UsageProvider {
     let endpoints: AnthropicEndpoints?
     let credential: KeychainItem
 
-    /// UserDefaults key of the optional organization the user picked; without it the first chat organization is used.
+    /// UserDefaults key of the optional organization the user picked; without it a Team or Enterprise organization is preferred over a personal one.
     static let organizationIDDefaultsKey = "anthropicOrganizationID"
 
     private static let urlSession: URLSession = {
@@ -35,7 +35,7 @@ struct AnthropicUsageProvider: UsageProvider {
             return chosen
         }
         let organizations: [AnthropicOrganization] = try await get(endpoints.organizationsURL(), cookie: cookie)
-        guard let organization = organizations.first(where: { $0.capabilities?.contains("chat") == true }) ?? organizations.first else {
+        guard let organization = organizations.max(by: { $0.selectionRank < $1.selectionRank }) else {
             throw UsageProviderError.unavailable
         }
         return organization.uuid

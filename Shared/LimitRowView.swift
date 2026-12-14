@@ -9,7 +9,7 @@ struct LimitRowView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
             HStack {
-                Text(limit.kind.displayName)
+                Text(limit.title)
                 Spacer()
                 Text("\(limit.remainingFraction.formatted(.percent.precision(.fractionLength(0)))) left")
                     .monospacedDigit()

@@ -33,7 +33,7 @@ struct SettingsView: View {
                 TextField("Organization ID", text: $organizationID, prompt: Text("lastActiveOrg cookie, optional"))
                     .onSubmit { Task { await saveOrganizationID() } }
                 HStack {
-                    Text(store.organizationID.isEmpty ? "Using the first organization of the account." : "Using the chosen organization.")
+                    Text(store.organizationID.isEmpty ? "Using the Team or Enterprise organization if there is one." : "Using the chosen organization.")
                         .foregroundStyle(.secondary)
                     Spacer()
                     Button("Apply") {

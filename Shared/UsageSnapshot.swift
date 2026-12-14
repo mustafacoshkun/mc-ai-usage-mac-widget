@@ -12,24 +12,12 @@ enum ProviderID: String, Codable, Sendable {
     }
 }
 
-enum LimitKind: String, Codable, Sendable {
-    case session
-    case weekly
-
-    var displayName: String {
-        switch self {
-        case .session: "Session"
-        case .weekly: "Weekly"
-        }
-    }
-}
-
 struct UsageLimit: Codable, Sendable, Equatable, Identifiable {
-    let kind: LimitKind
+    /// Stable key of the limit, such as "session" or "weekly_scoped:Fable".
+    let id: String
+    let title: String
     let usedFraction: Double
     let resetsAt: Date?
-
-    var id: LimitKind { kind }
 
     var remainingFraction: Double {
         min(max(1 - usedFraction, 0), 1)

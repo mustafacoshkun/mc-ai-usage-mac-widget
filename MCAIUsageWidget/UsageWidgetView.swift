@@ -19,7 +19,7 @@ struct UsageWidgetView: View {
         if let snapshot = entry.snapshot, !snapshot.providers.isEmpty {
             VStack(alignment: .leading, spacing: 12) {
                 ForEach(visibleProviders(of: snapshot)) { usage in
-                    ProviderSectionView(usage: usage, showsResetTimes: family != .systemSmall)
+                    ProviderSectionView(usage: usage, showsResetTimes: showsResetTimes(for: usage))
                 }
                 if family != .systemSmall {
                     Spacer(minLength: 0)
@@ -36,6 +36,15 @@ struct UsageWidgetView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
+        }
+    }
+
+    /// Reset lines fit in the medium widget only while there are at most two limits.
+    private func showsResetTimes(for usage: ProviderUsage) -> Bool {
+        switch family {
+        case .systemSmall: false
+        case .systemMedium: usage.limits.count <= 2
+        default: true
         }
     }
 
