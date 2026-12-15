@@ -15,7 +15,11 @@ struct LimitRowView: View {
                     .monospacedDigit()
             }
             .font(.caption)
-            UsageBarView(fraction: limit.remainingFraction, level: limit.level)
+            UsageBarView(
+                fraction: limit.remainingFraction,
+                level: limit.level,
+                scale: limit.windowScale(at: .now)
+            )
             if showsResetTime, let resetsAt = limit.resetsAt {
                 Text("Resets in \(Text(resetsAt, style: .relative))")
                     .font(.caption2)

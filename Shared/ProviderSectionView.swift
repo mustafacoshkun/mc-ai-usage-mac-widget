@@ -7,7 +7,7 @@ struct ProviderSectionView: View {
     let showsResetTimes: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 5) {
             Text(usage.providerID.displayName)
                 .font(.headline)
             if let message = usage.status.message {
