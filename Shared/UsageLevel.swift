@@ -1,4 +1,4 @@
-/* Threshold level of a limit derived from its remaining share. */
+/* Level of a limit derived from its remaining share and the time left until its reset. */
 
 import SwiftUI
 
@@ -7,7 +7,11 @@ enum UsageLevel {
     case warning
     case critical
 
-    init(remainingFraction: Double) {
+    init(remainingFraction: Double, remainingTimeFraction: Double?) {
+        if let remainingTimeFraction, remainingFraction < remainingTimeFraction {
+            self = .critical
+            return
+        }
         switch remainingFraction {
         case ..<0.10: self = .critical
         case ...0.25: self = .warning
@@ -25,7 +29,7 @@ enum UsageLevel {
 }
 
 extension UsageLimit {
-    var level: UsageLevel {
-        UsageLevel(remainingFraction: remainingFraction)
+    func level(on scale: WindowScale?) -> UsageLevel {
+        UsageLevel(remainingFraction: remainingFraction, remainingTimeFraction: scale?.remainingFraction)
     }
 }

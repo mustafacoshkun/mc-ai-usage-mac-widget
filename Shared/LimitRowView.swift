@@ -7,6 +7,7 @@ struct LimitRowView: View {
     let showsResetTime: Bool
 
     var body: some View {
+        let scale = limit.windowScale(at: .now)
         VStack(alignment: .leading, spacing: 3) {
             HStack {
                 Text(limit.title)
@@ -17,8 +18,8 @@ struct LimitRowView: View {
             .font(.caption)
             UsageBarView(
                 fraction: limit.remainingFraction,
-                level: limit.level,
-                scale: limit.windowScale(at: .now)
+                level: limit.level(on: scale),
+                scale: scale
             )
             if showsResetTime, let resetsAt = limit.resetsAt {
                 Text("Resets in \(Text(resetsAt, style: .relative))")
