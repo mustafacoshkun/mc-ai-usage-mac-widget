@@ -4,6 +4,10 @@ A native macOS menu bar app and desktop widget that shows how much of your Anthr
 
 It only reads usage numbers. It never sends prompts to a model, so it uses none of your quota.
 
+<img src="docs/panel.png" width="280" alt="Usage bars: Session with 86% left and Weekly with 75% left are green, Fable with 56% left is red because it is behind the time marker">
+
+*Rendered from the app's own views with example values.*
+
 > This is an unofficial personal project, not affiliated with or endorsed by Anthropic. It reads an undocumented endpoint that may change or stop working at any time.
 
 ## Features
