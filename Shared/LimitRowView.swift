@@ -5,9 +5,10 @@ import SwiftUI
 struct LimitRowView: View {
     let limit: UsageLimit
     let showsResetTime: Bool
+    let now: Date
 
     var body: some View {
-        let scale = limit.windowScale(at: .now)
+        let scale = limit.windowScale(at: now)
         VStack(alignment: .leading, spacing: 3) {
             HStack {
                 Text(limit.title)

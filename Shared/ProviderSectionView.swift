@@ -5,6 +5,7 @@ import SwiftUI
 struct ProviderSectionView: View {
     let usage: ProviderUsage
     let showsResetTimes: Bool
+    let now: Date
 
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
@@ -16,7 +17,7 @@ struct ProviderSectionView: View {
                     .foregroundStyle(.secondary)
             } else {
                 ForEach(usage.limits) { limit in
-                    LimitRowView(limit: limit, showsResetTime: showsResetTimes)
+                    LimitRowView(limit: limit, showsResetTime: showsResetTimes, now: now)
                 }
             }
         }

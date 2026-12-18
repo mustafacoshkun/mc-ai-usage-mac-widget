@@ -19,7 +19,7 @@ struct UsageWidgetView: View {
         if let snapshot = entry.snapshot, !snapshot.providers.isEmpty {
             VStack(alignment: .leading, spacing: 12) {
                 ForEach(visibleProviders(of: snapshot)) { usage in
-                    ProviderSectionView(usage: usage, showsResetTimes: showsResetTimes(for: usage))
+                    ProviderSectionView(usage: usage, showsResetTimes: showsResetTimes(for: usage), now: entry.date)
                 }
                 if family != .systemSmall, family != .systemMedium {
                     Spacer(minLength: 0)

@@ -8,8 +8,12 @@ struct MenuContentView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             if let snapshot = store.snapshot {
-                ForEach(snapshot.providers) { usage in
-                    ProviderSectionView(usage: usage, showsResetTimes: true)
+                TimelineView(.everyMinute) { context in
+                    VStack(alignment: .leading, spacing: 12) {
+                        ForEach(snapshot.providers) { usage in
+                            ProviderSectionView(usage: usage, showsResetTimes: true, now: context.date)
+                        }
+                    }
                 }
                 Text("Updated \(Text(snapshot.generatedAt, style: .time))")
                     .font(.caption2)
